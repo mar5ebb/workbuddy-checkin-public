@@ -171,11 +171,11 @@ def _send_notification(safe_res, check_only):
     if not ok or needs_att:
         title = "⚠️ WorkBuddy 云端自动领积分异常"
         body = f"### ⚠️ WorkBuddy 云端自动领积分异常\n\n{report}\n"
-        wb_ci.dispatch_notify(cfg, title, body)
+        wb_ci._dispatch_channels(cfg, title, body)
     elif cfg.get("success_notify"):
         title = "✅ WorkBuddy 签到与小熊旅行已执行"
         body = f"### ✅ WorkBuddy 云端满血战报\n\n{report}\n"
-        wb_ci.dispatch_notify(cfg, title, body)
+        wb_ci._dispatch_channels(cfg, title, body)
 
 
 def main():
